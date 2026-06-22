@@ -1,36 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Craftlyn Studio — E-Commerce Web Store
+
+A full-stack custom patches & keychains web store for **Craftlyn Studio**, built with Next.js, Prisma, and SQLite.
+
+## Features
+
+### Customer Storefront
+- Landing page with hero, stats, product categories, gallery, and quote form
+- Product catalog with category filtering
+- Product detail pages with image gallery, variations, quantity selector
+- Shopping cart and checkout flow
+- Order confirmation
+- Customer reviews (moderated before display)
+- Free quote request form
+
+### Admin Panel (`/admin`)
+- **Dashboard** — revenue, order stats, recent orders
+- **Products** — add/edit/delete products with images, variations, and pricing
+- **Orders** — view orders, update status (Pending → Shipped → Delivered)
+- **Reviews** — approve/unapprove/delete customer reviews
+- **Quote Requests** — manage incoming quote inquiries
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+- Node.js 18+
+- npm
+
+### Setup
 
 ```bash
+npm install
+npm run db:setup
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) for the store.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Admin Login
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- URL: [http://localhost:3000/admin](http://localhost:3000/admin)
+- Email: `admin@craftlynstudio.com`
+- Password: `admin123`
 
-## Learn More
+Change credentials in `.env` before deploying to production.
 
-To learn more about Next.js, take a look at the following resources:
+## Environment Variables
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```env
+DATABASE_URL="file:./dev.db"
+JWT_SECRET="your-secret-key"
+ADMIN_EMAIL="admin@craftlynstudio.com"
+ADMIN_PASSWORD="admin123"
+ADMIN_NAME="Craftlyn Admin"
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Scripts
 
-## Deploy on Vercel
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start development server |
+| `npm run build` | Production build |
+| `npm run db:migrate` | Run database migrations |
+| `npm run db:seed` | Seed admin, categories, and import Etsy products |
+| `npm run import:etsy` | Re-sync products from CraftlynStudio Etsy shop |
+| `npm run db:setup` | Migrate + seed |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Tech Stack
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Next.js 16** (App Router)
+- **Prisma 6** + SQLite
+- **Tailwind CSS 4**
+- **JWT** session auth for admin
+
+## Production Notes
+
+- Switch `DATABASE_URL` to PostgreSQL for production
+- Set a strong `JWT_SECRET`
+- Change default admin password
+- Add payment integration (Stripe) as needed
+- Replace seed product images with real Etsy/Craftlyn photos via admin panel
+
+Products are automatically imported from the [CraftlynStudio Etsy shop RSS feed](https://www.etsy.com/shop/CraftlynStudio/rss). Use **Admin → Products → Sync from Etsy** to refresh listings and images.
+
+## Contact
+
+Craftlyn Studio — craftlynstudio@gmail.com | +1 469 754 1570
